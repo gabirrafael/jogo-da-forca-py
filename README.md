@@ -25,7 +25,7 @@ Este é o clássico Jogo da Forca desenvolvido para linha de comando em Python. 
 3. No terminal, navegue até a pasta do projeto e execute:
 
 ```bash
-python app_2.py
+python app.py
 ```
 
 ---
@@ -50,5 +50,5 @@ This is a classic command-line Hangman game developed in Python. The player has 
 3. Open your terminal, navigate to the project folder, and run:
 
 ```bash
-python app_2.py
+python app.py
 ```
