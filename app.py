@@ -1,28 +1,15 @@
+#deixar dica do que é, e quantidade de letras
 import random
 import os
 
-palavras = [
-    'abacaxi',
-    'morango',
-    'abacate',
-    'caju',
-    'pitanga',
-    'alface',
-    'cenoura',
-    'tomate',
-    'rabanete',
-    'legumes',
-    'cachorro',
-    'gato',
-    'tigre',
-    'coiote',
-    'computador',
-    'janela',
-    'montanha',
-    'elefante',
-    'homem',
-    'mulher',
-]
+categorias = {
+    'Frutas': ['abacaxi', 'morango', 'abacate', 'caju', 'pitanga', 'tomate'],
+    'Legumes': ['alface', 'cenoura', 'rabanete', 'pepino', 'mandioca', 'batata'],
+    'Animais': ['cachorro', 'gato', 'coiote', 'tigre', 'rinoceronte', 'andorinha'],
+    'Objetos': ['computador', 'janela', 'porta', 'quadro', 'faca', 'garfo'],
+    'Lugares': ['praia', 'montanha', 'campo', 'cidade', 'parque', 'cinema']
+}
+
 estagios = [
     r'''
       +---+
@@ -91,21 +78,32 @@ estagios = [
 
 while True:
 
-    palavra_secreta = random.choice(palavras)
+    categoria_escolhida = random.choice(list(categorias.keys()))
+    palavra_secreta = random.choice(categorias[categoria_escolhida])
     letras_descobertas = ['_'] * len(palavra_secreta)
     vidas = 6
     letras_usadas = []
 
     print('\nBem-vindo ao J̳o̳g̳o̳ ̳d̳a̳ ̳F̳o̳r̳c̳a̳!\n')
+    print('Você terá 𝟲 vidas para adivinhar a palavra secreta.\n')
+    print('1 - Jogar *com* dica de categoria')
+    print('2 - Jogar *sem* dica de categoria')
 
-    print('Você terá 𝟲 vidas para adivinhar a palavra secreta.')
-    print('Vamos lá?\n')
+    modo_de_jogo = input('\nEscolha em qual modo deseja jogar: ').strip()
+
+    while modo_de_jogo not in ['1', '2']:
+        print('\nEscolha inválida, tente novamente.')
+        modo_de_jogo = input('Escolha em qual modo deseja jogar: ').strip()
+    if modo_de_jogo == '1':
+        print(f'\nA categoria da sua palavra é: *{categoria_escolhida}*.')
+    else:
+        print('\nVocê escolheu jogar sem dica de categoria. Boa sorte!')
 
     while vidas > 0 and '_' in letras_descobertas:
         print(estagios[vidas])
         print(' '.join(letras_descobertas))
         print(f'\nVidas restantes: {vidas} ❤️')
-        chute = input('\nPor favor, chute uma letra: \n').lower()
+        chute = input('\nPor favor, chute uma letra: ').lower()
         
         if chute in letras_usadas:
             print(f'A letra {chute} já foi utilizada. Tente novamente com outra letra.')
@@ -116,7 +114,7 @@ while True:
             continue
 
         letras_usadas.append(chute)
-        print(f'Letras chutadas: {", ".join(letras_usadas)}')
+        print(f'\nLetras chutadas: {", ".join(letras_usadas)}')
 
         if chute in palavra_secreta:
             for posicao, letra in enumerate(palavra_secreta):
