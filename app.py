@@ -1,4 +1,3 @@
-#deixar dica do que é, e quantidade de letras
 import random
 import os
 
